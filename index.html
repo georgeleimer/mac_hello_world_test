@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chicago&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #a8a8a8;
+      background-image:
+        linear-gradient(45deg, #999 25%, transparent 25%),
+        linear-gradient(-45deg, #999 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #999 75%),
+        linear-gradient(-45deg, transparent 75%, #999 75%);
+      background-size: 4px 4px;
+      background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Geneva', 'Chicago', 'Monaco', monospace;
+    }
+
+    /* Menu bar */
+    .menu-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: #fff;
+      border-bottom: 2px solid #000;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: 13px;
+      z-index: 100;
+    }
+
+    .apple-logo {
+      font-size: 16px;
+      margin-right: 16px;
+      font-weight: bold;
+    }
+
+    .menu-item {
+      margin-right: 16px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* Window */
+    .window {
+      background: #fff;
+      border: 2px solid #000;
+      box-shadow: 2px 2px 0 #000;
+      width: 400px;
+      max-width: 90vw;
+    }
+
+    .title-bar {
+      background: #fff;
+      border-bottom: 2px solid #000;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      position: relative;
+    }
+
+    .close-box {
+      width: 13px;
+      height: 11px;
+      border: 1.5px solid #000;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .title-bar-lines {
+      flex: 1;
+      height: 11px;
+      margin: 0 6px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #000 0px, #000 1px,
+        #fff 1px, #fff 3px
+      );
+    }
+
+    .title-text {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .title-bar-lines-right {
+      flex: 1;
+      height: 11px;
+      margin: 0 6px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #000 0px, #000 1px,
+        #fff 1px, #fff 3px
+      );
+    }
+
+    /* Scrollbar decoration */
+    .window-body-wrapper {
+      display: flex;
+    }
+
+    .window-body {
+      flex: 1;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+
+    .window-body h1 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .window-body p {
+      font-size: 13px;
+    }
+
+    .scrollbar {
+      width: 16px;
+      border-left: 2px solid #000;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-arrow {
+      width: 100%;
+      height: 16px;
+      border-bottom: 1.5px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+    }
+
+    .scroll-arrow:last-child {
+      border-bottom: none;
+      border-top: 1.5px solid #000;
+      margin-top: auto;
+    }
+
+    .scroll-track {
+      flex: 1;
+      background:
+        linear-gradient(45deg, #aaa 25%, transparent 25%),
+        linear-gradient(-45deg, #aaa 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #aaa 75%),
+        linear-gradient(-45deg, transparent 75%, #aaa 75%);
+      background-color: #fff;
+      background-size: 4px 4px;
+      background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+    }
+
+    /* Bottom resize area */
+    .window-bottom {
+      border-top: 2px solid #000;
+      height: 16px;
+      display: flex;
+    }
+
+    .bottom-left {
+      flex: 1;
+    }
+
+    .resize-box {
+      width: 16px;
+      height: 100%;
+      border-left: 2px solid #000;
+    }
+
+    /* Mac icon */
+    .mac-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-bar">
+    <span class="apple-logo">&#63743;</span>
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">View</span>
+    <span class="menu-item">Special</span>
+  </div>
+
+  <div class="window">
+    <div class="title-bar">
+      <div class="close-box"></div>
+      <div class="title-bar-lines"></div>
+      <span class="title-text">Welcome</span>
+      <div class="title-bar-lines-right"></div>
+    </div>
+    <div class="window-body-wrapper">
+      <div class="window-body">
+        <div class="mac-icon">&#128187;</div>
+        <h1>Hello World</h1>
+        <p>Welcome to Macintosh.</p>
+      </div>
+      <div class="scrollbar">
+        <div class="scroll-arrow">&#9650;</div>
+        <div class="scroll-track"></div>
+        <div class="scroll-arrow">&#9660;</div>
+      </div>
+    </div>
+    <div class="window-bottom">
+      <div class="bottom-left"></div>
+      <div class="resize-box"></div>
+    </div>
+  </div>
+</body>
+</html>
